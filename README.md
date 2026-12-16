@@ -8,3 +8,11 @@ so this crate keeps the Nest Terminus API shape and maps its indicators to Rust
 traits and async functions.
 
 See `PORT_MAP.md` for the 1-1 source mapping.
+
+### No-options static import
+
+Use `#[Module(imports = [TerminusModule], providers = [AppHealthService])]`.
+The feature provider can receive `Arc<HealthCheckService>`,
+`Arc<HealthIndicatorService>`, or the exported built-in health indicators in its
+constructor. This is the default, no-options path; the existing `forRoot` and
+`forRootAsync` metadata APIs are unchanged.
